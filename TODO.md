@@ -1,6 +1,6 @@
 # TODO / Projektstatus
 
-Stand: 2026-11-17 (v1.0.0) — Forschungsprototyp, funktional abgeschlossen. Änderungen je
+Stand: 2026-12-01 (v1.0.1) — Forschungsprototyp, funktional abgeschlossen. Änderungen je
 Version: `CHANGELOG.md`; Entwicklungsgeschichte: Git-Historie.
 
 ## Stand

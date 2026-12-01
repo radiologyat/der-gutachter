@@ -27,18 +27,28 @@ def test_windows_llama_variant_from_driver(cuda, expected):
     assert dm.pick_windows_assets(cuda, build="B") == expected
 
 
-def test_nvidia_smi_parsing(monkeypatch):
+@pytest.mark.parametrize("header,expected", [
+    ("| NVIDIA-SMI 590.12   Driver Version: 590.12   CUDA Version: 13.6     |", (13, 6)),
+    ("| NVIDIA-SMI 621.40   KMD Version: 621.40   CUDA UMD Version: 13.5    |", (13, 5)),
+])
+def test_nvidia_smi_parsing(monkeypatch, header, expected):
     class R:
-        stdout = "| NVIDIA-SMI 590.12   Driver Version: 590.12   CUDA Version: 13.6     |"
+        stdout = header
 
     monkeypatch.setattr(dm.subprocess, "run", lambda *a, **k: R())
-    assert dm.nvidia_cuda_version() == (13, 6)
+    assert dm.nvidia_cuda_version() == expected
 
     def missing(*a, **k):
         raise FileNotFoundError
 
     monkeypatch.setattr(dm.subprocess, "run", missing)
     assert dm.nvidia_cuda_version() is None
+
+
+def test_config_nvidia_smi_parsing_accepts_umd_header(monkeypatch):
+    out = "| NVIDIA-SMI 621.40   KMD Version: 621.40   CUDA UMD Version: 13.5    |"
+    monkeypatch.setattr(config, "run_nvidia_smi", lambda *args: (out, "nvidia-smi"))
+    assert config.nvidia_cuda_version() == (13, 5)
 
 
 def test_llama_server_prefers_bundled_build(tmp_path, monkeypatch):

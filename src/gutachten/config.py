@@ -170,7 +170,7 @@ def run_nvidia_smi(*args: str) -> tuple[str | None, str]:
 def nvidia_cuda_version() -> tuple[int, int] | None:
     """Highest CUDA version the installed NVIDIA driver supports, via nvidia-smi."""
     out, _ = run_nvidia_smi()
-    m = re.search(r"CUDA Version:\s*(\d+)\.(\d+)", out or "")
+    m = re.search(r"CUDA(?: UMD)? Version:\s*(\d+)\.(\d+)", out or "")
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 

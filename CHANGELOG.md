@@ -2,6 +2,11 @@
 
 Forschungsprototyp, nicht für den produktiven Einsatz. Einzelheiten in den Commits.
 
+## 1.0.1 — 2026-12-01
+- NVIDIA-Erkennung mit aktuellen Treibern repariert: neue `nvidia-smi`-Ausgaben
+  nennen die CUDA-Version `CUDA UMD Version` neben `KMD Version`; RTX-50xx-Karten
+  wurden dadurch fälschlich als unbekannt oder zu alt für CUDA 13.5 gemeldet.
+
 ## 1.0.0 — 2026-11-17
 - Erste Version 1 des Forschungsprototyps; funktional wie 0.9.9.
 - Öffentliches Repository als neuer, bereinigter Stand veröffentlicht; frühere
